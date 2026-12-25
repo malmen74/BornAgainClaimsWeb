@@ -1,4 +1,4 @@
-﻿using System.Net;
+using System.Net;
 using System.Text.Json;
 using System.Xml.Linq;
 using Microsoft.AspNetCore.WebUtilities;
@@ -56,7 +56,7 @@ static class View
         .danger{background:light-dark(#a32338,#ff9b9b)}
         </style><main><header>
         <strong><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"><path d="M16 2 30 12 16 22 2 12Z"/><path d="M2 20 16 30 30 20"/></svg>Born Again Claims Web</strong>
-        <nav><a href="/">Start</a> <a href="/admin">Profiler</a> <a href="/help">Hjälp</a></nav><label>Tema <select id="theme"><option value="auto">System</option><option value="light">Ljust</option><option value="dark">Mörkt</option></select></label>
+        <nav><a href="/">Start</a> <a href="/admin">Profiler</a> <a href="/tools">Verktyg</a> <a href="/help">Hjälp</a></nav><label>Tema <select id="theme"><option value="auto">System</option><option value="light">Ljust</option><option value="dark">Mörkt</option></select></label>
         </header>{{body}}</main></html>
         """;
 

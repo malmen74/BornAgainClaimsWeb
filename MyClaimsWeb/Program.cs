@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Authentication.OpenIdConnect;
 using Microsoft.Extensions.Options;
@@ -60,6 +60,7 @@ app.Use(async (ctx,next) => {
 app.UseAuthentication();
 app.MapGet("/", (HttpContext ctx, Profiles db) => Results.Content(View.Render(ctx,
     cache.Get<Ticket>("ticket:" + ctx.Request.Cookies["__Host-session"]), db.Providers.AsNoTracking().OrderBy(x => x.Name).ToList()), "text/html; charset=utf-8"));
+FederationTools.Map(app);
 app.MapGet("/help", () => Results.Content(Help.Render(origin), "text/html; charset=utf-8"));
 app.MapGet("/error", () => Results.Content(View.Page("<h1>Inloggningen kunde inte verifieras</h1><p>Starta en ny inloggning från startsidan. Kontrollera profilen om problemet kvarstår.</p><a href='/'>Försök igen</a> <a href='/help#fel'>Felsök inloggningen</a>"), "text/html; charset=utf-8",statusCode:400));
 app.MapGet("/login/{id:long}", (long id, HttpContext ctx, Profiles db) => {
